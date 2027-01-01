@@ -5,18 +5,18 @@
 3. Github repository erstellt
 
 ## Meilenstein 1: 1.Jan.27
-1. Grundriss angepasst
-2. Moebel zusammenbauen
-2.1 Materialien,Tisch sowie Stuhl nach Vorlage von Praktikum 5 erstellt und eingefügt 
-2.2 Material und Moebel aufgeteilt in verschiedene Scripts (moebel.gd,material_base.gd) aufgeteilt.
-2.3 testsnips.txt erstellt, Test1 probiert, Stuhl und Tisch wird korrekt erstellt
-3. Regeln für Möbel 
-3.1 moebel_regeln.gd erstellt, enthält das skript enthält die geforderten regeln sowie eigene
-3.2 debugger hinzugefügt für das dynamische spawnen/erstellen von Tischen und Stühlen
-3.3 Das dynamische erstellen von Tischen sowie Stühlen innerhalb eines Raumes realisiert (kann im Moment noch dazu führen das Personen eingeschlossen werden, bei bestimmten Grundriss Konstellationen)
-4. Debug-Ausgaben
-4.1 ohne Moebel:  397 Drawcalls  833 Objekte  311 Knoten 
-4.2 mit  Moebel: 1962 Drawcalls 2404 Objekte 1000 Knoten
+1. Grundriss angepasst<br>
+2. Moebel zusammenbauen<br>
+2.1 Materialien,Tisch sowie Stuhl nach Vorlage von Praktikum 5 erstellt und eingefügt<br>
+2.2 Material und Moebel aufgeteilt in verschiedene Scripts (moebel.gd,material_base.gd) aufgeteilt.<br>
+2.3 testsnips.txt erstellt, Test1 probiert, Stuhl und Tisch wird korrekt erstellt<br>
+3. Regeln für Möbel<br>
+3.1 moebel_regeln.gd erstellt, enthält das skript enthält die geforderten regeln sowie eigene<br>
+3.2 debugger hinzugefügt für das dynamische spawnen/erstellen von Tischen und Stühlen<br>
+3.3 Das dynamische erstellen von Tischen sowie Stühlen innerhalb eines Raumes realisiert (kann im Moment noch dazu führen das Personen eingeschlossen werden, bei bestimmten Grundriss Konstellationen)<br>
+4. Debug-Ausgaben<br>
+4.1 ohne Moebel:  397 Drawcalls  833 Objekte  311 Knoten<br> 
+4.2 mit  Moebel: 1962 Drawcalls 2404 Objekte 1000 Knoten<br>
 
 ## Meilenstein 2:
 
