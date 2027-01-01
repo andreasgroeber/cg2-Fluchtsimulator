@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "tuer"
+albedo_color = Color(0.47, 0.31, 0.2, 1)
+metallic = 0
+roughness = 0.7

@@ -1,0 +1,12 @@
+in main 
+
+# Test1: tisch und stuhl
+	#var tisch = moebel.create_table(self, Vector3(0, 0, 0))
+	#moebel.create_chair(self, tisch.position + Vector3(0, 0, +0.4))
+	
+# Test2: Tisch/Stuhl spawn debugger 
+	main:
+	#regeln.debug_platzierung_anzeigen()
+	moebel_regeln:
+	func debug_platzierung_anzeigen():
+	# mit chatgpt erstellt 

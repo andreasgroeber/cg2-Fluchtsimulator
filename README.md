@@ -1,17 +1,25 @@
-# Fluchtsimulator: Startprojekt
+# Fluchtsimulator: Projekt
+## Start: (1.Jan.27)
+1. Godot 4.7
+2. Startprojekt kopiert und getestet
+3. Github repository erstellt
 
-Das durchgehende Praktikumsprojekt in Computergrafik 2. Eine Etage eines Gebäudes, in der ein Brand entsteht; die Menschen darin müssen die Ausgänge erreichen. Am Ende misst der Simulator die Evakuierungszeit und zeigt Engstellen. Woche für Woche kommt ein Baustein aus der Vorlesung dazu (Meilensteine M0 bis M6, siehe unten).
+## Meilenstein 1: 1.Jan.27
+1. Grundriss angepasst
+2. Moebel zusammenbauen
+2.1 Materialien,Tisch sowie Stuhl nach Vorlage von Praktikum 5 erstellt und eingefügt 
+2.2 Material und Moebel aufgeteilt in verschiedene Scripts (moebel.gd,material_base.gd) aufgeteilt.
+2.3 testsnips.txt erstellt, Test1 probiert, Stuhl und Tisch wird korrekt erstellt
+3. Regeln für Möbel 
+3.1 moebel_regeln.gd erstellt, enthält das skript enthält die geforderten regeln sowie eigene
+3.2 debugger hinzugefügt für das dynamische spawnen/erstellen von Tischen und Stühlen
+3.3 Das dynamische erstellen von Tischen sowie Stühlen innerhalb eines Raumes realisiert (kann im Moment noch dazu führen das Personen eingeschlossen werden, bei bestimmten Grundriss Konstellationen)
+4. Debug-Ausgaben
+4.1 ohne Moebel:  397 Drawcalls  833 Objekte  311 Knoten 
+4.2 mit  Moebel: 1962 Drawcalls 2404 Objekte 1000 Knoten
 
-Das Startprojekt enthält schon:
-- eine Etage, die aus einer Textdatei gebaut wird (`daten/grundriss_beispiel.txt`),
-- eine Kamera, die um die Etage kreist (aus Tutorial-Projekt 3, erweitert ums Verschieben),
-- eine Debug-Anzeige mit Bildrate, Frame-Time und Draw Calls,
-- einen eigenen Boden-Shader mit Meterraster (`shader/boden.gdshader`).
+## Meilenstein 2:
 
-## Start
-
-1. Godot 4.4 (Standard-Version, nicht .NET) starten, im Projektmanager „Importieren“ und `project.godot` wählen.
-2. **F5** startet. Standard ist der Renderer Forward+ (Vulkan). Läuft er nicht, oben rechts im Editor auf „Compatibility“ umschalten.
 
 | Eingabe | Wirkung |
 |---|---|

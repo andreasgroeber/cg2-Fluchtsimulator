@@ -12,20 +12,35 @@
 extends Node3D
 
 # $Name holt einen Kindknoten über seinen Namen im Szenenbaum (wie in Tutorial 1).
+
+#bestehende @onready
 @onready var etage := $Etage
 @onready var kamera := $Kamera
 @onready var hilfe := $HUD/Hilfe
 @onready var debug := $HUD/Debug
+#eigene @onready
+var moebel = preload("res://skripte/moebel.gd").new()
+var regeln = preload("res://skripte/moebel_regeln.gd").new()
+
 
 
 func _ready() -> void:
 	# Signal aus etage.gd: Sobald die Etage steht, Kamera auf ihre Mitte richten.
 	# (Signale verbinden: siehe Tutorial-Projekt 2.)
 	etage.gebaut.connect(_on_etage_gebaut)
+	moebel.material.material_anlegen()
+	# tisch und stuhl test
+	#var tisch = moebel.create_table(self, Vector3(0, 0, 0))
+	#moebel.create_chair(self, tisch.position + Vector3(0, 0, +0.4))
 
 
 func _on_etage_gebaut(mitte: Vector3, groesse: Vector3) -> void:
 	kamera.ausrichten(mitte, max(groesse.x, groesse.z) * 0.8)
+	
+	regeln.initialisieren(etage)
+	# Färbt gültige Spawns grün ungültige Rot wenn nicht gewollt auskommentieren
+	#regeln.debug_platzierung_anzeigen()
+	regeln.moebel_spawnen()
 
 
 func _unhandled_input(event: InputEvent) -> void:

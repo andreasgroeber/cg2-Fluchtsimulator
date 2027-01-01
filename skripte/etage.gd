@@ -30,7 +30,7 @@ extends Node3D
 signal gebaut(mitte: Vector3, groesse: Vector3)
 
 ## Die Grundriss-Datei. Eigene Etage: Datei kopieren, ändern, hier auswählen.
-@export_file("*.txt") var grundriss_datei := "res://daten/grundriss_beispiel.txt"
+@export_file("*.txt") var grundriss_datei := "res://daten/Grundriss.txt"
 
 ## Kantenlänge eines Feldes in Metern.
 @export var zellgroesse := 1.0
