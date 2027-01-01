@@ -1,0 +1,24 @@
+; Grundriss der Beispieletage. Jedes Zeichen ist ein Feld von 1 m x 1 m.
+; Zeilen, die mit ";" beginnen, sind Kommentare und werden überlesen.
+;
+;   #  Wand            .  Boden          T  Tür (Öffnung mit Sturz)
+;   A  Ausgang         P  Person         F  Brandherd (ab Meilenstein M4)
+;   Leerzeichen: außerhalb des Gebäudes (kein Boden)
+;
+; Spalten laufen in x-Richtung (nach rechts), Zeilen in z-Richtung (nach vorn).
+; Eigene Etage: Datei kopieren, ändern und im Inspektor des Knotens „Etage“ auswählen.
+
+###############################AAA#######
+#.....#.......#......#........#...#######
+#..P..#...P..P#..PP..#...P....#...#######
+#.....#.P.....#..P...#........#...#######
+#...P.#....P..#....P.#........#.P.#######
+##T#########T######T########T##...#.....#
+A..................P..............T.....#
+A..................P........P.....#..P..#
+###T#######T#######T#######T#####T#######
+#......#.......#.P....#........#...P....#
+#..P...#...F...#...P..#........#.....P..#
+#......#.......#......#.F..P...#...P....#
+#......#..P....#......#........#........#
+#########################################

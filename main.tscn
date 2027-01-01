@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://d0f4vh1gmhwxd"]
+
+[ext_resource type="Script" uid="uid://bglbj4uocu7kg" path="res://skripte/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://ddibdmoya10lg" path="res://skripte/orbit_kamera.gd" id="2_kamera"]
+[ext_resource type="Script" uid="uid://bqry7f1aj8k8m" path="res://skripte/etage.gd" id="3_etage"]
+[ext_resource type="Script" uid="uid://dnbst8ip5tky7" path="res://skripte/debug_anzeige.gd" id="4_debug"]
+[ext_resource type="Shader" uid="uid://bj4g47mt6fnfh" path="res://shader/boden.gdshader" id="5_boden"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Himmel_Material"]
+sky_top_color = Color(0.32, 0.5, 0.78, 1)
+sky_horizon_color = Color(0.72, 0.78, 0.86, 1)
+ground_bottom_color = Color(0.3, 0.32, 0.3, 1)
+ground_horizon_color = Color(0.72, 0.78, 0.86, 1)
+
+[sub_resource type="Sky" id="Himmel"]
+sky_material = SubResource("Himmel_Material")
+
+[sub_resource type="Environment" id="Umgebung"]
+background_mode = 2
+sky = SubResource("Himmel")
+tonemap_mode = 2
+
+[sub_resource type="ShaderMaterial" id="Boden_Material"]
+render_priority = 0
+shader = ExtResource("5_boden")
+shader_parameter/grundfarbe = Color(0.62, 0.6, 0.56, 1)
+shader_parameter/linienfarbe = Color(0.36, 0.36, 0.4, 1)
+shader_parameter/rastergroesse = 1.0
+shader_parameter/linienbreite = 0.03
+
+[sub_resource type="StandardMaterial3D" id="Wand_Material"]
+albedo_color = Color(0.78, 0.77, 0.74, 1)
+roughness = 0.8
+
+[node name="Simulator" type="Node3D" unique_id=800375572]
+script = ExtResource("1_main")
+
+[node name="Umgebung" type="WorldEnvironment" parent="." unique_id=1831979379]
+environment = SubResource("Umgebung")
+
+[node name="Sonne" type="DirectionalLight3D" parent="." unique_id=118871174]
+transform = Transform3D(0.8525245, -0.42516193, 0.30403835, 0, 0.5816831, 0.8134155, -0.52268726, -0.6934567, 0.4958991, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Kamera" type="Camera3D" parent="." unique_id=1616978308]
+transform = Transform3D(1, 0, 0, 0, 0.6967067, 0.7173561, 0, -0.7173561, 0.6967067, 16, 26, 30)
+script = ExtResource("2_kamera")
+
+[node name="Etage" type="Node3D" parent="." unique_id=951307641]
+script = ExtResource("3_etage")
+boden_material = SubResource("Boden_Material")
+wand_material = SubResource("Wand_Material")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=210958994]
+
+[node name="Hilfe" type="Label" parent="HUD" unique_id=249786640]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 420.0
+offset_bottom = 140.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Fluchtsimulator (Startprojekt)
+Maus ziehen: drehen · Mausrad: Zoom
+mittlere Maustaste oder W A S D: verschieben
+R: Etage neu bauen · F3: Debug · H: Hilfe aus"
+
+[node name="Debug" type="Label" parent="HUD" unique_id=1869372074]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 110.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+script = ExtResource("4_debug")
