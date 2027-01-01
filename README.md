@@ -31,44 +31,6 @@
 | F3 | Debug-Anzeige aus/an |
 | H | Hilfetext aus/an |
 
-## Aufbau
-
-```
-Simulator      (Node3D)            skripte/main.gd: hält alles zusammen, Tasten H, F3, R
-├─ Umgebung    (WorldEnvironment)  Himmel, Umgebungslicht
-├─ Sonne       (DirectionalLight3D)
-├─ Kamera      (Camera3D)          skripte/orbit_kamera.gd
-├─ Etage       (Node3D)            skripte/etage.gd: baut beim Start den Inhalt unten
-│  ├─ Boden       Fläche mit shader/boden.gdshader und Kollision
-│  ├─ Waende      ein StaticBody3D je Wandstück
-│  ├─ Tueren      Stürze über den Türöffnungen
-│  ├─ Ausgaenge   grüne Rettungszeichen (Gruppe "ausgaenge")
-│  ├─ Personen    Platzhalter-Figuren (Gruppe "personen")
-│  └─ Brandherde  glühende Markierung mit Licht (Gruppe "brandherde")
-└─ HUD         (CanvasLayer)       Hilfe, Debug (skripte/debug_anzeige.gd)
-```
-
-Die Kinder von „Etage“ entstehen erst beim Start. Sie sehen sie im laufenden Spiel links oben unter **Remote**.
-
-Lesereihenfolge: `skripte/main.gd`, `skripte/etage.gd`, `shader/boden.gdshader`, `skripte/orbit_kamera.gd`, `skripte/debug_anzeige.gd`.
-
-## Grundriss-Format
-
-Jedes Zeichen ist ein Feld von 1 m × 1 m. Spalten laufen in x-Richtung, Zeilen in z-Richtung; die linke obere Ecke liegt im Ursprung. Zeilen mit `;` am Anfang sind Kommentare.
-
-| Zeichen | Bedeutung |
-|---|---|
-| `#` | Wand (3 m hoch) |
-| `.` | Boden |
-| `T` | Tür: Öffnung mit Sturz ab 2,1 m |
-| `A` | Ausgang mit Rettungszeichen |
-| `P` | Person (Startposition) |
-| `F` | Brandherd (wird ab M4 gebraucht) |
-| Leerzeichen | außerhalb des Gebäudes |
-
-Eigene Etage: `daten/grundriss_beispiel.txt` kopieren, ändern, dann den Knoten „Etage“ auswählen und im Inspektor unter „Grundriss Datei“ die neue Datei eintragen. Im laufenden Spiel baut **R** die Etage neu.
-
-`etage.gd` bietet Hilfsfunktionen für die späteren Meilensteine: `zelle_zu_welt(x, z)`, `welt_zu_zelle(position)`, `zeichen_bei(x, z)` und `ist_begehbar(x, z)`.
 
 ## Meilensteine
 
