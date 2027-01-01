@@ -46,4 +46,4 @@
 
 Die genauen Aufgaben, auch die Ausbaustufe für den Beleg, stehen auf dem Aufgabenblatt der jeweiligen Woche.
 
-Entwickelt und getestet mit Godot 4.4.1.
+Entwickelt und getestet mit Godot 4.7
